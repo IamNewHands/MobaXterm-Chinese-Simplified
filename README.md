@@ -29,10 +29,11 @@
 
 ## 汉化范围
 
-改的是 PE 资源段（`.rsrc`）：Delphi/VCL 窗体属性（`Caption`、`Hint`、`Text`、列表项）与字符串表。
+改的是 PE 资源段（`.rsrc`）、`EXEFILE` 内嵌条目，以及少量代码段里的 Delphi 字符串常量。
 
 - 已汉化：主窗口、会话管理器、设置/定制器、各类会话编辑器、SSH/X11/端口转发/服务配置、提示与对话框。
-- 未汉化：程序运行时拼接的字面量、`EXEFILE` 内嵌的更新日志与帮助文档、终端内 MoTTY 输出、服务器下发的检查更新弹窗。
+- 已汉化（26.6 新增）：`EXEFILE` 里的更新日志（`CHANGELOG`）、会话参数表（`SEPARAMS`）、帮助文本（`TXTRES`）；「设置终端字体」里「字体字符集」下拉的 19 个字符集名（`ANSI (英语)`、`GB2312 (简体中文)` 等，属于代码段常量，不在资源里）。
+- 未汉化：`EXEFILE` 里的 `LI` 授权文本与 EULA（法律文本，保持原文）、终端内 MoTTY 输出、服务器下发的检查更新弹窗、首页少量运行时常量。
 
 26.6 现状：64 个窗体、3,625 个显示属性中 2,410 个为中文；剩余 1,215 条里 919 条含拉丁字母，绝大多数是品牌名、算法名、键名、占位符，少数是刻意保留英文的标识（如 `MobaTextEditor`、`WSL (native)`，理由见 [VALIDATION.md](VALIDATION.md)）。
 
@@ -53,6 +54,25 @@ python "$s\propose_resources.py" --target '.\26.6原版.exe' --reference-origina
 ```
 
 技能不内置译文、不自动安装：计划必须人工复核并置 `reviewed: true` 才能构建。流程细节见 [SKILL.md](skills/mobaxterm-localize-zh/SKILL.md)。
+
+### EXEFILE 与代码段常量
+
+`.rsrc` 之外的两类文字由三个独立脚本处理：
+
+```bash
+# 1. 列出 / 取出 / 回填 EXEFILE 条目（LZMA 或明文，保持原始压缩参数）
+python skills/mobaxterm-localize-zh/scripts/exefile_entries.py list    MobaXterm_Personal_26.6.exe
+python skills/mobaxterm-localize-zh/scripts/exefile_entries.py extract MobaXterm_Personal_26.6.exe CHANGELOG changelog.txt
+python skills/mobaxterm-localize-zh/scripts/exefile_entries.py pack    MobaXterm_Personal_26.6.exe CHANGELOG changelog.txt changelog.bin
+
+# 2. 用 UpdateResourceW 重建资源目录，未列出的条目逐字节不变
+python skills/mobaxterm-localize-zh/scripts/apply_exefile.py src.exe out.exe CHANGELOG=changelog.bin
+
+# 3. 改写代码段里的 Delphi AnsiString 常量（新串不得长于原串）
+python skills/mobaxterm-localize-zh/scripts/patch_code_strings.py out.exe
+```
+
+`patch_code_strings.py` 内置 26.6 的字符集标签表，也可传 `pairs.json`（`[{"old": "...", "new": "..."}]`）改其他常量。三个脚本都会重算 PE 校验和。
 
 ## 验证
 
