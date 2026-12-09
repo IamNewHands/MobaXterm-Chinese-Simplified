@@ -44,6 +44,10 @@ class ResourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):edit_dfm(make_dfm(),[edit,edit])
     def test_placeholder_order(self):
         self.assertNotEqual(placeholders('%s %d'),placeholders('%d %s'))
+    def test_word_artifact_is_not_a_placeholder(self):
+        # "a literal % sign" is prose; treating it as "% s" blocks a correct translation.
+        self.assertEqual(placeholders('To get a literal % sign, enter %%.'),['%%'])
+        self.assertEqual(placeholders('%d items and %s'),['%d','%s'])
     def test_truncated_dfm_rejected(self):
         with self.assertRaises((ValueError,IndexError)):Reader(make_dfm()[:-3]).parse()
 

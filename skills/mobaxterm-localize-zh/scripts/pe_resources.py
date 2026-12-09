@@ -18,7 +18,9 @@ def has_chinese(text):
     return bool(re.search('[\u3400-\u9fff]',text))
 
 def placeholders(text):
-    return re.findall(r'%(?:\d+:)?[-+0 #]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[dDuUxXeEfFgGnNmMpPsScC%]',text)
+    # A conversion letter followed by more letters is prose, not a format spec:
+    # the English "a literal % sign" would otherwise look like a "% s" placeholder.
+    return re.findall(r'%(?:\d+:)?[-+0 #]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[dDuUxXeEfFgGnNmMpPsScC%](?![A-Za-z])',text)
 
 def fingerprint(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
