@@ -109,6 +109,20 @@
 
 不保证实时更新：
 
-> MobaXterm Latest Version 24.3 (2024-10-30)
+> MobaXterm Latest Version 26.6 (2026-11)
 >
-> 汉化最新版本：24.3, 总进度 100%
+> 汉化最新版本：26.6, 总进度 100%
+
+
+
+### 四、汉化技能（可复用工具）
+
+仓库内的 [skills/mobaxterm-localize-zh](skills/mobaxterm-localize-zh) 是本项目使用的汉化技能：只读盘点 Delphi 窗体文字、对照原版/译版生成待审阅计划、在哈希匹配的副本上构建并逐资源校验。26.6 版本即由该技能配合 24.3 既有译文迁移得到。
+
+```powershell
+$scripts = '.\skills\mobaxterm-localize-zh\scripts'
+python "$scripts\audit.py" --exe '.\MobaXterm_Portable_v26.6\MobaXterm_Personal_26.6.exe' --out '.\audit.json'
+python "$scripts\propose_resources.py" --target '.\26.6原版.exe' --reference-original '.\24.3原版.exe' --reference-translated '.\24.3汉化.exe' --out '.\draft.json'
+```
+
+技能不会内置译文、不会自动安装，计划必须人工复核后置 `reviewed: true` 才能构建。详细流程见技能内 `SKILL.md` 与 `references/`。

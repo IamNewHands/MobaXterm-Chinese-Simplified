@@ -1,0 +1,4 @@
+interface:
+  display_name: "MobaXterm 界面汉化"
+  short_description: "审查并制作 MobaXterm 中文界面适配，检查配置兼容、验证与回滚"
+  default_prompt: "请使用 $mobaxterm-localize-zh 检查我的 MobaXterm 版本并在副本上制定、验证中文界面适配方案。"

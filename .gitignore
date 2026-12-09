@@ -1,4 +1,9 @@
 .idea/
-*.py
 *.bak
 *..md
+__pycache__/
+*.pyc
+
+# 技能脚本与测试属于仓库内容，不随旧规则忽略
+!skills/mobaxterm-localize-zh/scripts/*.py
+!tests/*.py

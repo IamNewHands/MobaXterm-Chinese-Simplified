@@ -1,0 +1,1 @@
+-r skills/mobaxterm-localize-zh/requirements.txt
