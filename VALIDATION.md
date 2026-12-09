@@ -6,7 +6,8 @@
 
 - `python -m unittest discover -s tests -v`：25 项测试通过，含新增的 `ProposeGuardTests`（纯数值/符号/算法名不可值匹配、句子与短词仍可译、模板识别、HelpKeyword 路径识别）与占位符误判用例（英文 `a literal % sign` 不再被当成 `%s` 占位符）。
 - 用 24.3 原版 + 24.3 参考译版重建 24.3 汉化（`build/self243_final.exe`，2,539 条编辑，逐资源/非资源节校验通过），与真实译版逐属性比对：差异 11 处，其中 7 处是参考译版自身把数值改错（`12→15`、`96→115`、`144→75`、`16→20`、`32→17`），本次保留原值；其余为 4038 字符串表 1 处、作者署名 2 处、含 `%host` 模板的 Hint 1 处（按规则跳过）。修正前该差异为 34 处。
-- 26.6 构建（`MobaXterm_Personal_26.6.exe`，SHA-256 `1452e5e6e9a03463327e0586a76525b4f91ccd0693fc333eb17ec1a7e309bd12`，16,588,800 字节）：2,681 条资源编辑；`apply_plan.py` 报告“All changes match the reviewed resource/string/pointer plan”；独立脚本复核 7 个非资源节字节不变、221 个资源 key 一致、113 个资源变化全部在计划内。
+- 26.6 构建（`MobaXterm_Personal_26.6.exe`，SHA-256 `f1b14dcef1f207ad2ca722ff684ae74475cd4b3f02df7dbc979a38923469f2b1`，16,589,312 字节）：2,770 条资源编辑（2,681 条迁移 + 89 条补齐）；`apply_plan.py` 报告“All changes match the reviewed resource/string/pointer plan”；独立脚本复核 7 个非资源节字节不变、221 个资源 key 一致、113 个资源变化全部在计划内。
+- 与 [wzsx150/MobaXterm_CN](https://github.com/wzsx150/MobaXterm_CN) 26.4 成品逐属性比对：其已译而我方未译的显示属性从 93 条降到 7 条；这 7 条按风险刻意保留英文——`MobaTextEditor`（2 处，托盘/菜单标题与启动器名匹配）、`MobaSSHTunnel`（窗口标题即产品名）、`WSL (native)/(localhost)`（主题标签，改名会破坏皮肤选择）、`<Filter packages>`、`<MobaTextEditor>`（占位符）。补齐的 89 条中 67 条与 wzsx 译文完全一致，22 条措辞不同但语义相同。
 - 计划重跑可复现同一哈希；同一计划两次构建的差异只在含译文改动的 `TFORMSESSIONEDIT` 资源。
 - 副本在独立目录启动 12 秒存活并正常退出；原版与汉化版的窗口枚举结果完全一致（主窗口不可见、`EnumChildWindows` 返回 0），说明该环境无法做窗口级验收，属环境限制。
 
