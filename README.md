@@ -1,128 +1,70 @@
-<p><h6 align="right"><a href="https://github.com/RipplePiam/MobaXterm-Chinese-Simplified/discussions/94">广播📡：关于防范软件倒卖行为，请大家支招</a></h6><br/></p> 
-<p><h1 align="center">MobaXterm-Chinese-Simplified</h1><br/></p> 
-
 <p align="center">
-  <a href="https://github.com/ripplepiam/MobaXterm-Chinese-Simplified">
-    <img src="https://img.shields.io/github/repo-size/RipplePiam/MobaXterm-Chinese-Simplified">
-  </a>
-  <a href="https://github.com/ripplepiam/MobaXterm-Chinese-Simplified/issues">
-    <img src="https://img.shields.io/github/issues/ripplepiam/MobaXterm-Chinese-Simplified.svg">
-  </a>
-  <a href="https://github.com/ripplepiam/MobaXterm-Chinese-Simplified/stargazers">
-    <img src="https://img.shields.io/github/stars/ripplepiam/MobaXterm-Chinese-Simplified.svg">
-  </a>
-  <a href="https://github.com/ripplepiam/MobaXterm-Chinese-Simplified/downloads">
-    <img src="https://img.shields.io/github/downloads/RipplePiam/MobaXterm-Chinese-Simplified/total">
-  </a>
-  <a href="MobaXterm Latest Version">
-    <img src="assets/mxt_badge.svg">
-  </a>
-  <a href="Latest Chinese Version">
-    <img src="assets/chs_badge.svg">
-  </a>
-  <br/><br />
-  <a href="https://www.star-history.com/#RipplePiam/MobaXterm-Chinese-Simplified&Date">
-   <picture>
-     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=RipplePiam/MobaXterm-Chinese-Simplified&type=Date&theme=dark" />
-     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=RipplePiam/MobaXterm-Chinese-Simplified&type=Date" />
-     <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=RipplePiam/MobaXterm-Chinese-Simplified&type=Date" />
-   </picture>
-  </a>
+  <img src="assets/mxt_badge.svg" height="26">
+  <img src="assets/chs_badge.svg" height="26">
 </p>
 
+<h1 align="center">MobaXterm 简体中文版</h1>
 
+<p align="center">MobaXterm Home Edition (Portable) 的简体中文汉化，只改界面资源，不改程序逻辑。</p>
 
-### 一、声明
+<p align="center">
+  <a href="https://github.com/IamNewHands/MobaXterm-Chinese-Simplified/releases"><img src="https://img.shields.io/github/downloads/IamNewHands/MobaXterm-Chinese-Simplified/total"></a>
+  <a href="https://github.com/IamNewHands/MobaXterm-Chinese-Simplified/stargazers"><img src="https://img.shields.io/github/stars/IamNewHands/MobaXterm-Chinese-Simplified"></a>
+  <a href="https://github.com/IamNewHands/MobaXterm-Chinese-Simplified/issues"><img src="https://img.shields.io/github/issues/IamNewHands/MobaXterm-Chinese-Simplified"></a>
+</p>
 
-1. 本项目对软件本身功能**未作任何修改**；
-2. 本项目**不提供** MobaXterm 软件的任何注册、破解技术；
-3. 本项目为**非盈利**属性，仅用于研究汉化技术，欢迎提交 issue；
-4. 若项目对您的知识产权构成侵权，请提供证明并联系，作者将第一时间处理；
-5. 制作不易，酌请 :star: **Star** :star:  支持，谢谢。
-6. 拿去卖钱的那些，人在做天在看，祝你这辈子吃不上两个菜！
+## 下载
 
+按版本取目录里的 `MobaXterm_Personal_<版本>.exe`，直接替换官方原版同名文件即可。
 
+| 版本 | 目录 | 状态 |
+|---|---|---|
+| 26.6 | [MobaXterm_Portable_v26.6](MobaXterm_Portable_v26.6) | 最新 |
+| 24.3 | [MobaXterm_Portable_v24.3](MobaXterm_Portable_v24.3) | 可用 |
+| 24.2 | [MobaXterm_Portable_v24.2](MobaXterm_Portable_v24.2) | 可用 |
+| 23.0 | [MobaXterm_Portable_v23.0](MobaXterm_Portable_v23.0) | 可用 |
+| 22.1 | [MobaXterm_Portable_v22.1](MobaXterm_Portable_v22.1) | 可用 |
 
-### 二、简介
+官方原版从 [mobaxterm.mobatek.net](https://mobaxterm.mobatek.net/download-home-edition.html) 下载。插件（`CygUtils.plugin` 等）保持官方原样，无需替换。
 
-- 官网：[MobaXterm](https://mobaxterm.mobatek.net/) 
+## 汉化范围
 
-- 汉化：请从 [Releases](https://github.com/RipplePiam/MobaXterm-Chinese-Simplified/releases) 下载
+改的是 PE 资源段（`.rsrc`）：Delphi/VCL 窗体属性（`Caption`、`Hint`、`Text`、列表项）与字符串表。
 
-- 介绍： [独家.MobaXterm v24.2 全能终端连接工具中文版](https://blog.csdn.net/qq_27677599/article/details/141603558)
+- 已汉化：主窗口、会话管理器、设置/定制器、各类会话编辑器、SSH/X11/端口转发/服务配置、提示与对话框。
+- 未汉化：程序运行时拼接的字面量、`EXEFILE` 内嵌的更新日志与帮助文档、终端内 MoTTY 输出、服务器下发的检查更新弹窗。
 
-  > **MobaXterm** 是一个增强型的 Windows 终端。
-  >
-  > 其为 Windows 桌面提供所有重要的 **远程网络工具**（SSH、X11、RDP、VNC、FTP、MOSH...）
-  >
-  > 和 **Unix 命令**（bash、ls、cat、sed、grep、awk、rsync...）。
-  >
-  > 您可以免费下载和使用 MobaXterm 家庭版。如果您想在公司内部使用它，您应该考虑订阅 MobaXterm 专业版。
+26.6 现状：64 个窗体、3,625 个显示属性中 2,321 个为中文；残留英文均为专有名词（算法名、协议扩展名、品牌名）。
 
-- 主要特征：
+## 使用提示
 
-  > ###### 嵌入式 X 服务器
-  >
-  > 基于 X.org 的完全配置的 Xserver
-  >
-  > ###### 轻松显示导出
-  >
-  > DISPLAY 从远程 Unix 导出到本地 Windows
-  >
-  > ###### X11-转发能力
-  >
-  > 您的远程显示器使用 SSH 进行安全传输
-  >
-  > ###### 带有 SSH 的选项卡式终端
-  >
-  > 基于具有抗锯齿字体和宏支持的 PuTTY
-  >
-  > ###### Windows 上的许多 Unix/Linux 命令
-  >
-  > 基本 Cygwin 命令（bash、grep、awk、sed、rsync、...）
-  >
-  > ###### 附加组件和插件
-  >
-  > 您可以使用插件扩展 MobaXterm 功能
-  >
-  > ###### 多功能会话管理器
-  >
-  > 一个应用程序中的所有网络工具：Rdp、Vnc、Ssh、Mosh、X11、...
-  >
-  > ###### 便携轻便的应用
-  >
-  > MobaXterm 已打包为单个可执行文件，不需要管理员权限，您可以从 U 盘启动
-  >
-  > ###### 专业应用
-  >
-  > MobaXterm Professional 专为安全性和稳定性而设计
-  >
-  > ###### 宏录制
-  >
-  > 支持图形化宏、桌面宏、终端宏等操作
+- 与官方原版**不要共用** `MobaXterm.ini`，混用会出现配置错乱。
+- 译文严格保持 `%s`/`%d` 的顺序与个数；界面里出现半角标点是原样保留。
+- 汉化版与官方版可以并存，放在不同目录即可。
 
+## 汉化技能
 
-
-### 三、项目看板
-
-本仓库旨在对 MobaXterm Home Edition (Portable edition) 进行简体中文汉化。
-
-不保证实时更新：
-
-> MobaXterm Latest Version 26.6 (2026-11)
->
-> 汉化最新版本：26.6, 总进度 100%
-
-
-
-### 四、汉化技能（可复用工具）
-
-仓库内的 [skills/mobaxterm-localize-zh](skills/mobaxterm-localize-zh) 是本项目使用的汉化技能：只读盘点 Delphi 窗体文字、对照原版/译版生成待审阅计划、在哈希匹配的副本上构建并逐资源校验。26.6 版本即由该技能配合 24.3 既有译文迁移得到。
+[skills/mobaxterm-localize-zh](skills/mobaxterm-localize-zh) 是本仓库使用的可复用技能：只读盘点窗体文字 → 对照原版/译版生成待审阅计划 → 在哈希匹配的副本上构建并逐资源校验。
 
 ```powershell
-$scripts = '.\skills\mobaxterm-localize-zh\scripts'
-python "$scripts\audit.py" --exe '.\MobaXterm_Portable_v26.6\MobaXterm_Personal_26.6.exe' --out '.\audit.json'
-python "$scripts\propose_resources.py" --target '.\26.6原版.exe' --reference-original '.\24.3原版.exe' --reference-translated '.\24.3汉化.exe' --out '.\draft.json'
+$s = '.\skills\mobaxterm-localize-zh\scripts'
+python "$s\audit.py" --exe '.\MobaXterm_Portable_v26.6\MobaXterm_Personal_26.6.exe' --out '.\audit.json'
+python "$s\propose_resources.py" --target '.\26.6原版.exe' --reference-original '.\24.3原版.exe' --reference-translated '.\24.3汉化.exe' --out '.\draft.json'
 ```
 
-技能不会内置译文、不会自动安装，计划必须人工复核后置 `reviewed: true` 才能构建。详细流程见技能内 `SKILL.md` 与 `references/`。
+技能不内置译文、不自动安装：计划必须人工复核并置 `reviewed: true` 才能构建。流程细节见 [SKILL.md](skills/mobaxterm-localize-zh/SKILL.md)。
+
+## 验证
+
+构建与校验记录见 [VALIDATION.md](VALIDATION.md)：非资源节字节不变、资源 key 集合一致、每条改动都落在计划内、同一计划可复现同一哈希。25 项单元测试：
+
+```bash
+python -m unittest discover -s tests
+```
+
+## 声明
+
+1. 只修改界面文字资源，不修改软件功能，不提供注册或破解。
+2. 本项目非盈利，仅供汉化技术研究；侵权请联系删除。
+3. MobaXterm 版权归 [Mobatek](https://mobaxterm.mobatek.net/) 所有；译文部分的技术路线参考了 [RipplePiam/MobaXterm-Chinese-Simplified](https://github.com/RipplePiam/MobaXterm-Chinese-Simplified)。
+4. 脚本与文档以 MIT 发布，第三方软件与译文权利不在授权范围内，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
