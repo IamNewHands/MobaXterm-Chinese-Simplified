@@ -27,6 +27,8 @@
 
 官方原版从 [mobaxterm.mobatek.net](https://mobaxterm.mobatek.net/download-home-edition.html) 下载。插件（`CygUtils.plugin` 等）保持官方原样，无需替换。
 
+单文件下载走 [Releases](https://github.com/IamNewHands/MobaXterm-Chinese-Simplified/releases/latest)，说明里附了文件大小与 SHA-256 供核对。汉化版**没有 Authenticode 签名**（改动资源段后 Mobatek 的签名失效，无私钥无法重签），首次运行会触发 SmartScreen 提示，属正常现象，见[常见问题](#常见问题)。
+
 ## 汉化范围
 
 改的是 PE 资源段（`.rsrc`）、`EXEFILE` 内嵌条目，以及少量代码段里的 Delphi 字符串常量。
@@ -81,6 +83,40 @@ python skills/mobaxterm-localize-zh/scripts/patch_code_strings.py out.exe
 ```bash
 python -m unittest discover -s tests
 ```
+
+## 常见问题
+
+### 运行时 Windows SmartScreen 提示"Windows 已保护你的电脑"
+
+正常现象，不是文件被篡改。汉化改动了 PE 资源段和少量代码段字节，Mobatek 的 Authenticode 签名摘要因此失效，汉化版是**未签名**的；没有 Mobatek 私钥无法重新签名。SmartScreen 对"未签名 + 新文件 + 下载来源"就会拦。
+
+处理方式（按代价排序）：
+
+1. 点「更多信息」→「仍要运行」，只需一次。
+2. 下载后自行核对 SHA-256（见各 Release 说明），一致即可确认文件完整。
+3. 不建议自签证书：签名状态会变成有效，但发布者仍显示"未知"，SmartScreen 大概率照样提示。
+
+### 提示 "Your CygUtils64 plugin seems to be altered"
+
+这是 MobaXterm 自身的插件完整性校验，与汉化无关。
+
+原版 exe 内嵌一张 **19 条 SHA-256 白名单**（文件偏移 `0x6acf74`，每条 64 位十六进制 + 12 字节头），命中即判定为正品；对不上就弹窗问是否下载官方插件。汉化没有改动这张表——三个 exe（原版 / 汉化 / 发布件）在 `0x6ad220` 与 `0x6ad4cc` 处的两条记录完全一致。
+
+官方插件哈希（26.6 对应版本）：
+
+| 文件 | 大小 | SHA-256 |
+|---|---|---|
+| `CygUtils.plugin`（32 位，3.92） | 19,529,086 | `65c17f095ecbbab4c8015e24aa02bc7de1c098704aec3d8b4b7ec81b28a56602` |
+| `CygUtils64.plugin`（64 位，2.44） | 13,234,881 | `4750dc32ba3372fa7f4b8ca38583f98d9d0477d9b0686966fee40aa181bff915` |
+
+弹窗说明当前目录里的插件不是这两个版本（多为旧版残留，或程序自行下载覆盖过）。核对：
+
+```bash
+sha256sum CygUtils64.plugin
+sha256sum CygUtils.plugin
+```
+
+对不上就用官方插件替换。确实不想看到提示，可在快捷方式目标后加启动参数 `-nocygutilscheck`。
 
 ## 声明
 
