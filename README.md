@@ -20,12 +20,15 @@
 | 版本 | 目录 | 状态 |
 |---|---|---|
 | 26.6 | [MobaXterm_Portable_v26.6](MobaXterm_Portable_v26.6) | 最新 |
+| 26.6 完整版 | [MobaXterm_Portable_v26.6_full](MobaXterm_Portable_v26.6_full) | 含终端菜单与 MoTTY 设置窗口 |
 | 24.3 | [MobaXterm_Portable_v24.3](MobaXterm_Portable_v24.3) | 可用 |
 | 24.2 | [MobaXterm_Portable_v24.2](MobaXterm_Portable_v24.2) | 可用 |
 | 23.0 | [MobaXterm_Portable_v23.0](MobaXterm_Portable_v23.0) | 可用 |
 | 22.1 | [MobaXterm_Portable_v22.1](MobaXterm_Portable_v22.1) | 可用 |
 
 官方原版从 [mobaxterm.mobatek.net](https://mobaxterm.mobatek.net/download-home-edition.html) 下载。插件（`CygUtils.plugin` 等）保持官方原样，无需替换。
+
+需要终端窗口右键菜单和「更改当前终端设置」窗口也是中文，用上面的 **26.6 完整版**（见下文「26.6 完整版」）。其他目录只汉化了主程序。
 
 单文件下载走 [Releases](https://github.com/IamNewHands/MobaXterm-Chinese-Simplified/releases/latest)，说明里附了文件大小与 SHA-256 供核对。汉化版**没有 Authenticode 签名**（改动资源段后 Mobatek 的签名失效，无私钥无法重签），首次运行会触发 SmartScreen 提示，属正常现象，见[常见问题](#常见问题)。
 
@@ -35,9 +38,24 @@
 
 - 已汉化：主窗口、会话管理器、设置/定制器、各类会话编辑器、SSH/X11/端口转发/服务配置、提示与对话框。
 - 已汉化（26.6 新增）：`EXEFILE` 里的更新日志（`CHANGELOG`）、会话参数表（`SEPARAMS`）、帮助文本（`TXTRES`）；「设置终端字体」里「字体字符集」下拉的 19 个字符集名（`ANSI (英语)`、`GB2312 (简体中文)` 等，属于代码段常量，不在资源里）。
-- 未汉化：`EXEFILE` 里的 `LI` 授权文本与 EULA（法律文本，保持原文）、终端内 MoTTY 输出、服务器下发的检查更新弹窗、首页少量运行时常量。
+- 未汉化：`EXEFILE` 里的 `LI` 授权文本与 EULA（法律文本，保持原文）、服务器下发的检查更新弹窗、首页少量运行时常量；终端内 MoTTY 输出见下文「26.6 完整版」。
 
 26.6 现状：64 个窗体、3,625 个显示属性中 2,410 个为中文；剩余 1,215 条里 919 条含拉丁字母，绝大多数是品牌名、算法名、键名、占位符，少数是刻意保留英文的标识（如 `MobaTextEditor`、`WSL (native)`，理由见 [VALIDATION.md](VALIDATION.md)）。
+
+### 26.6 完整版（终端菜单 + MoTTY 设置窗口）
+
+[MobaXterm_Portable_v26.6_full](MobaXterm_Portable_v26.6_full) 在 26.6 汉化的基础上，补上了程序运行时才生成的文字：
+
+| 区域 | 条数 | 做法 |
+| --- | ---: | --- |
+| 终端窗口右键菜单（复制、复制全部、复制带格式文本 (RTF)、粘贴、查找、字体设置、终端显示、事件日志、更改当前终端设置…） | 36 条 | 钩子启动器 `MobaXterm_zh-CN.exe` 在菜单弹出时用 `SetMenuItemInfo` 替换显示文字，不改菜单 ID 与命令 |
+| 「更改当前终端设置」的 MoTTY 配置窗口 | 490 条 `.rdata` 字符串 + 27 条对话框资源字符串 | 把解包出来的 `MoTTY.exe` 换成 `MoTTY_zh.exe`（等长原位替换，GBK / UTF-16） |
+| 主程序增量（相对上面 26.6 目录） | 94 条 | 会话树 / 共享会话树右键、SSH 隧道右键、宏树右键、资源管理器右键、Detach/Reattach 标签菜单、「设置 → 工具栏」的 36 个按钮名 |
+| 启动脚本 | — | `启动 MobaXterm.bat`：关旧实例 → 启动钩子与主程序 → 1 秒内替换被解包的原版 MoTTY，确认后自动退出 |
+
+用法：双击 `启动 MobaXterm.bat`。**不要直接双击主 exe**，那样终端右键菜单仍是英文（钩子没有启动）。
+
+仍未汉化：MoTTY 的调试日志、协议 / 算法 / 键位名（`AES-256-CTR`、`ChaCha20`、`SOCKS 5`、`Control-H`、`rxvt`、`Linux`、`VT400`、`ClearType`、`IPv4`…）等保留英文；终端菜单 36 条以外由程序动态拼接的文字不译。详见 [MobaXterm_Portable_v26.6_full/README.md](MobaXterm_Portable_v26.6_full/README.md)。
 
 ## 使用提示
 
