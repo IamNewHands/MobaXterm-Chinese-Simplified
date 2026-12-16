@@ -78,6 +78,13 @@ def ansi_slot(raw,offset,old,new,encoding):
     if checked_span(raw,offset-8,len(expected))!=expected:raise ValueError('AnsiString old value/header mismatch')
     return offset-4,struct.pack('<I',len(after))+after+b'\0'*(len(before)+1-len(after))
 
+def pchar_slot(raw,offset,old,new,encoding):
+    # Fixed-slot NUL-terminated constant (PChar): no refcount header, neighbors preserved.
+    before=old.encode('ascii');after=new.encode(encoding)
+    if len(after)>len(before):raise ValueError('Translation exceeds original PChar slot')
+    if checked_span(raw,offset,len(before)+1)!=before+b'\0':raise ValueError('PChar old value mismatch')
+    return offset,after+b'\0'*(len(before)+1-len(after))
+
 def edit_dfm(data,edits,ansi_encoding='cp936'):
     reader=Reader(data,ansi_encoding=ansi_encoding).parse();splices=[];seen=set()
     for edit in edits:

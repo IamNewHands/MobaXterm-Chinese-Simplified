@@ -42,7 +42,7 @@
 
 26.6 现状：64 个窗体、3,625 个显示属性中 2,410 个为中文；剩余 1,215 条里 919 条含拉丁字母，绝大多数是品牌名、算法名、键名、占位符，少数是刻意保留英文的标识（如 `MobaTextEditor`、`WSL (native)`，理由见 [VALIDATION.md](VALIDATION.md)）。
 
-### 26.6 完整版（终端菜单 + MoTTY 设置窗口）
+### 26.6 完整版（终端菜单 + MoTTY 设置窗口 + 办公工具）
 
 [MobaXterm_Portable_v26.6_full](MobaXterm_Portable_v26.6_full) 在 26.6 汉化的基础上，补上了程序运行时才生成的文字：
 
@@ -50,12 +50,13 @@
 | --- | ---: | --- |
 | 终端窗口右键菜单（复制、复制全部、复制带格式文本 (RTF)、粘贴、查找、字体设置、终端显示、事件日志、更改当前终端设置…） | 36 条 | 钩子启动器 `MobaXterm_zh-CN.exe` 在菜单弹出时用 `SetMenuItemInfo` 替换显示文字，不改菜单 ID 与命令 |
 | 「更改当前终端设置」的 MoTTY 配置窗口 | 490 条 `.rdata` 字符串 + 27 条对话框资源字符串 | 把解包出来的 `MoTTY.exe` 换成 `MoTTY_zh.exe`（等长原位替换，GBK / UTF-16） |
+| 办公工具 MobaTextEditor / MobaDiff / MobaFind / MobaPictureViewer（`MobaRTE.exe`） | 495 条窗体显示属性 + 44 条 AnsiString + 24 条 PChar 常量 | 把解包出来的 `MobaRTE.exe` 换成 `MobaRTE_zh.exe`（DFM 资源编辑 + 等长 AnsiString 替换） |
 | 主程序增量（相对上面 26.6 目录） | 94 条 | 会话树 / 共享会话树右键、SSH 隧道右键、宏树右键、资源管理器右键、Detach/Reattach 标签菜单、「设置 → 工具栏」的 36 个按钮名 |
-| 启动脚本 | — | `启动 MobaXterm.bat`：关旧实例 → 启动钩子与主程序 → 1 秒内替换被解包的原版 MoTTY，确认后自动退出 |
+| 启动脚本 | — | `启动 MobaXterm.bat`：关旧实例 → 启动钩子与主程序 → 每秒比较并替换被解包的原版 MoTTY 与 MobaRTE，两个都一致后自动退出（最多 120 秒） |
 
 用法：双击 `启动 MobaXterm.bat`。**不要直接双击主 exe**，那样终端右键菜单仍是英文（钩子没有启动）。
 
-仍未汉化：MoTTY 的调试日志、协议 / 算法 / 键位名（`AES-256-CTR`、`ChaCha20`、`SOCKS 5`、`Control-H`、`rxvt`、`Linux`、`VT400`、`ClearType`、`IPv4`…）等保留英文；终端菜单 36 条以外由程序动态拼接的文字不译。详见 [MobaXterm_Portable_v26.6_full/README.md](MobaXterm_Portable_v26.6_full/README.md)。
+仍未汉化：MoTTY 的调试日志、协议 / 算法 / 键位名（`AES-256-CTR`、`ChaCha20`、`SOCKS 5`、`Control-H`、`rxvt`、`Linux`、`VT400`、`ClearType`、`IPv4`…）等保留英文；终端菜单 36 条以外由程序动态拼接的文字不译。其他独立工具（`MobaKeyGen.exe`、`MobaBox.exe`，以及 Vim / ascii / Mathomatic / NEdit 等 Cygwin 第三方工具）未汉化，理由见 [MobaXterm_Portable_v26.6_full/README.md](MobaXterm_Portable_v26.6_full/README.md)。
 
 ## 使用提示
 

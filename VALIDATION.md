@@ -2,6 +2,18 @@
 
 环境：Windows、Python 3.13、pefile 2024.8.26、Capstone 5.0.9。
 
+## 2026-12 追加：办公工具 MobaRTE（MobaTextEditor / MobaDiff 等）
+
+目标文件是 MobaXterm 启动后解压到 `%TEMP%\Mxt266\mx86_64b\bin\MobaRTE.exe` 的独立程序（6,429,176 字节，x86 Delphi PE，21 个窗体、601 个显示属性，SHA-256 `528f7a53d5e963a361d1aaf1fffdd4e070d44e438a3c7196f944b6eabbfd95b5`），由「工具 → 办公工具」的 MobaTextEditor / MobaDiff、右键菜单 MobaFind、图片查看器 MobaPictureViewer、文件夹比较 MobaCompareFolders 共用。`MobaKeyGen.exe` 是 PuTTYgen 系 Win32 对话框程序（无 DFM），未汉化；`MobaBox.exe` 只含 Delphi 库字符串、无界面；Vim / ascii / Mathomatic / NEdit 属 Cygwin 第三方工具，不译。
+
+- 清点：`audit.py` 读出 21 个窗体、601 个显示属性、0 个解析错误；`audit.py --runtime` 给出 3,469 条运行时 AnsiString 候选。
+- 审阅计划：`resource_edits` 495 条 + `literal_edits` 44 条 + `pchar_edits` 24 条（`pointer_edits` 0 条，目标哈希绑定原版 MobaRTE.exe）。未译 106 条显示属性：分隔符 `-` 与空白、`Form1` / `FormBrowser` / `FormMobaRDP` 等设计期默认标题与控件名（`sBitBtn1`、`PanelALaConregregre`、`pnlCommands` 等）、`MobaDiff` / `MobaTextEditor` / `MobaPictureViewer` 产品名、`ANSI` / `UTF-16 LE` 等编码名、格式名与数值、示例 URL。
+- 运行时字符串分两类：带 `-1` 引用计数的 Delphi AnsiString（44 条，确认框、只读与修改保存提示、结果计数、`Switch to dark/bright theme`、查找替换占位等）与无头的 NUL 结尾 PChar 常量（24 条，MobaDiff 的 `Sorry, the files do not exist.`、文件夹比较右键项、换行格式与编码说明、`Folder selection` 等）。PChar 支持新增在 `pe_resources.pchar_slot`，只做等长原位替换、保留相邻字节，引用操作数校验与 AnsiString 相同。`Identical` / `Different` / `Left only` / `Right only` 等被 `CompareStr` 比较的分类串未翻译（反汇编上下文可见比较调用）。译文按 CP936 计长，全部不超过原槽位。
+- 构建：`apply_plan.py` 生成 `MobaRTE_zh.exe`（6,418,432 字节，SHA-256 `a13c46f2d3a45f1eea30293bcdde81bc1a1e411eb245b2d24fba941d539c52fd`），报告 `resource_edits=495, literal_edits=44, pchar_edits=24, pointer_edits=0`，校验“变化全部在计划内，其余非资源节字节与节布局一致”。
+- 复核：对产物重跑 `audit.py`，601 个显示属性中 491 个含中文（`parse_errors=0`），剩余 110 条均为分隔符、空白、产品名、编码名、数值或示例 URL。27 项单元测试通过（新增 `pchar_slot` 两条）。
+- 下发：`启动 MobaXterm.bat` 守护循环改为同时比较并替换 `MoTTY.exe` 与 `MobaRTE.exe`；两个目标一致并连续确认 3 次后自动退出，最长 120 秒。原版备份 `backup/MobaRTE_原版.exe` 的 SHA-256 与原版一致。批处理逻辑在隔离目录验证过“不同→复制→一致→退出”。
+- 未做：逐窗口人工点击验收（本环境无法操控 GUI）。`MobaDiff` 的 `Left only` / `Right only` / `Identical` 等分类串与 `Dos` / `Unix` / `Mac` 下拉值按风险保留英文（可能参与比较或持久化）；MobaRTE 中无引用、无指针的证据不足常量未改。
+
 ## 2026-12 复现验证（26.6 迁移）
 
 - `python -m unittest discover -s tests -v`：25 项测试通过，含新增的 `ProposeGuardTests`（纯数值/符号/算法名不可值匹配、句子与短词仍可译、模板识别、HelpKeyword 路径识别）与占位符误判用例（英文 `a literal % sign` 不再被当成 `%s` 占位符）。

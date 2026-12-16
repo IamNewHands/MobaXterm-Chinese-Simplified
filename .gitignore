@@ -7,3 +7,6 @@ __pycache__/
 # 技能脚本与测试属于仓库内容，不随旧规则忽略
 !skills/mobaxterm-localize-zh/scripts/*.py
 !tests/*.py
+
+# 临时工作区
+_scratch/

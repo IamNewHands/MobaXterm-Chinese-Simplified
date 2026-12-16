@@ -12,7 +12,7 @@ import struct
 from pathlib import Path
 import pefile
 from pe_resources import (resources,resource_rva,fingerprint,edit_dfm,string_table,encode_table,
-    placeholders,section_at,checked_span,ansi_slot)
+    placeholders,section_at,checked_span,ansi_slot,pchar_slot)
 
 POOL_KEY=(10,'CODEX_ZH_TEXT',0)
 
@@ -39,7 +39,7 @@ def update_resources(path,updates):
 def reviewed_plan(plan,source):
     if plan.get('schema')!=1 or plan.get('reviewed') is not True:raise ValueError('Plan is not explicitly reviewed (schema 1)')
     if fingerprint(source).lower()!=str(plan.get('target_sha256','')).lower():raise ValueError('Target SHA-256 mismatch')
-    for field in ('resource_edits','literal_edits','pointer_edits'):
+    for field in ('resource_edits','literal_edits','pchar_edits','pointer_edits'):
         if not isinstance(plan.get(field,[]),list):raise ValueError('Invalid '+field)
 
 def source_location(pe,offset,size=1):
@@ -62,7 +62,7 @@ def build(source,output,plan,overwrite=False):
     if output.exists() and (os.path.samefile(source,output) or not overwrite):raise ValueError('Output aliases source or already exists')
     reviewed_plan(plan,source)
     raw=source.read_bytes();original=pefile.PE(data=raw);before=resources(original)
-    if original.FILE_HEADER.Machine!=0x14c and (plan.get('literal_edits') or plan.get('pointer_edits')):
+    if original.FILE_HEADER.Machine!=0x14c and (plan.get('literal_edits') or plan.get('pchar_edits') or plan.get('pointer_edits')):
         raise ValueError('Literal/pointer editing currently supports x86 PE only')
     encoding=plan.get('ansi_encoding','cp936');updates={};grouped=collections.defaultdict(list)
     for edit in plan.get('resource_edits',[]):
@@ -94,6 +94,13 @@ def build(source,output,plan,overwrite=False):
         if not refs:raise ValueError('Literal edit requires reviewed references')
         for ref in refs:verify_reference(raw,original,ref,off)
         start,data=ansi_slot(raw,off,edit['old'],edit['new'],edit.get('encoding',encoding))
+        reserve(start,data);literal_spans.append((start,data))
+    for edit in plan.get('pchar_edits',[]):
+        off=number(edit['offset']);source_location(original,off,len(edit['old'])+1)
+        refs=edit.get('references',[])
+        if not refs:raise ValueError('PChar edit requires reviewed references')
+        for ref in refs:verify_reference(raw,original,ref,off)
+        start,data=pchar_slot(raw,off,edit['old'],edit['new'],edit.get('encoding',encoding))
         reserve(start,data);literal_spans.append((start,data))
 
     pool=bytearray();pointer_rows=[]
@@ -149,7 +156,7 @@ def build(source,output,plan,overwrite=False):
         if section.VirtualAddress!=other.VirtualAddress or bytes(expected)!=other.get_data():raise ValueError('Unexpected non-resource bytes/layout changed')
     if fingerprint(source)!=plan['target_sha256'].lower():raise ValueError('Source changed during build')
     result={'schema':1,'source_sha256':fingerprint(source),'output_sha256':fingerprint(output),
-        'resource_edits':len(plan.get('resource_edits',[])),'literal_edits':len(literal_spans),'pointer_edits':len(pointer_rows),
+        'resource_edits':len(plan.get('resource_edits',[])),'literal_edits':len(plan.get('literal_edits',[])),'pchar_edits':len(plan.get('pchar_edits',[])),'pointer_edits':len(pointer_rows),
         'verification':'All changes match the reviewed resource/string/pointer plan; other non-resource section bytes and RVAs match.',
         'signature':'Resource rewriting may remove/invalidate the original signature.','installed':False,'launched':False}
     original.close();final.close();return result

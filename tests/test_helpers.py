@@ -10,7 +10,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 SCRIPTS=ROOT/'skills/mobaxterm-localize-zh/scripts'
 sys.path.insert(0,str(SCRIPTS))
 from dfm import Reader
-from pe_resources import edit_dfm,ansi_slot,placeholders
+from pe_resources import edit_dfm,ansi_slot,pchar_slot,placeholders
 from toolbar_config import convert,normalize,self_test
 from apply_plan import reviewed_plan,build
 import propose_resources as propose_guards
@@ -65,6 +65,16 @@ class LiteralTests(unittest.TestCase):
         with self.assertRaises(ValueError):ansi_slot(b'\0'*20,8,'Doc','文','cp936')
     def test_negative_span_rejected(self):
         with self.assertRaises(ValueError):ansi_slot(b'',0,'Doc','文','cp936')
+    def test_pchar_slot_preserves_neighbors(self):
+        raw=b'HEAD'+b'Sorry, the files do not exist.\0'+b'TAIL'
+        start,data=pchar_slot(raw,4,'Sorry, the files do not exist.','抱歉，文件不存在。','cp936')
+        out=raw[:start]+data+raw[start+len(data):]
+        self.assertEqual(len(raw),len(out));self.assertEqual(out[:4],b'HEAD');self.assertTrue(out.endswith(b'TAIL'))
+        self.assertTrue(out[4:].startswith('抱歉，文件不存在。'.encode('cp936')+b'\0'))
+    def test_pchar_old_mismatch_and_too_long_rejected(self):
+        raw=b'Doc\0'
+        with self.assertRaises(ValueError):pchar_slot(raw,0,'Other','其他','cp936')
+        with self.assertRaises(ValueError):pchar_slot(raw,0,'Doc','文档文档','cp936')
 
 class ConfigurationTests(unittest.TestCase):
     def test_multiencoding_roundtrip_and_idempotence(self):
